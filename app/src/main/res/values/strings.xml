@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">PawFocus</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_garden">Garden</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_start">Start</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_reset">Reset</string>
+    <string name="mode_focus">Focus</string>
+    <string name="mode_short_break">Short Break</string>
+    <string name="mode_long_break">Long Break</string>
+    <string name="tasks_empty_title">Your study list is cozy &amp; clear</string>
+    <string name="tasks_empty_subtitle">Tap + to jot down a task and pair it with your next Pomodoro session.</string>
+    <string name="welcome_title">Welcome to PawFocus!</string>
+    <string name="welcome_subtitle">Your cozy little study companion is waiting for you.</string>
+    <string name="welcome_highlight_focus">Focus together with Mochi.</string>
+    <string name="welcome_highlight_rewards">Earn cute rewards.</string>
+    <string name="welcome_highlight_habits">Build your study habits.</string>
+    <string name="welcome_cta">Let\'s Get Started ♡</string>
+    <string name="welcome_footer">Your cozy study journey starts here.</string>
+</resources>

@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, Pomodoro settings, puppy customization, and growth stats.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "puppyName": {
+          "type": "string",
+          "description": "Custom name of the user's puppy companion."
+        },
+        "focusMinutes": {
+          "type": "integer",
+          "description": "Focus session duration in minutes."
+        },
+        "shortBreakMinutes": {
+          "type": "integer",
+          "description": "Short break duration in minutes."
+        },
+        "longBreakMinutes": {
+          "type": "integer",
+          "description": "Long break duration in minutes."
+        },
+        "sessionsUntilLongBreak": {
+          "type": "integer",
+          "description": "Number of focus sessions before a long break."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily focus goal in minutes."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether completion sound notifications are enabled."
+        },
+        "selectedSound": {
+          "type": "string",
+          "enum": ["BELL", "CHIME", "CHIRP", "SPARKLE"],
+          "description": "Selected notification chime sound."
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether session completion alerts are enabled."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["SYSTEM", "LIGHT", "DARK"],
+          "description": "App appearance theme mode."
+        },
+        "backgroundTheme": {
+          "type": "string",
+          "enum": ["BLUSH", "LAVENDER", "MINT", "PEACH", "BABY_BLUE"],
+          "description": "Pastel background palette theme."
+        },
+        "points": {
+          "type": "integer",
+          "description": "Spendable puppy reward points earned from focus sessions."
+        },
+        "totalFocusMinutes": {
+          "type": "integer",
+          "description": "All-time accumulated focus minutes."
+        },
+        "totalCompletedSessions": {
+          "type": "integer",
+          "description": "All-time completed focus sessions."
+        },
+        "currentStreakDays": {
+          "type": "integer",
+          "description": "Current consecutive focus day streak."
+        },
+        "bestStreakDays": {
+          "type": "integer",
+          "description": "Longest consecutive focus day streak."
+        },
+        "lastFocusDate": {
+          "type": "string",
+          "description": "ISO local date (YYYY-MM-DD) of last completed focus session."
+        },
+        "equippedAccessory": {
+          "type": "string",
+          "enum": ["NONE", "MINT_BOW", "PEACH_SCARF", "ROSE_HEADPHONES", "FLOWER_CROWN", "ROUND_GLASSES", "STAR_BERET"],
+          "description": "Currently equipped puppy accessory."
+        },
+        "equippedOutfit": {
+          "type": "string",
+          "enum": ["NONE", "COZY_SWEATER", "STUDY_VEST", "CLOUD_CAPE"],
+          "description": "Currently equipped puppy outfit."
+        },
+        "equippedEnvironment": {
+          "type": "string",
+          "enum": ["MEADOW", "CAFE", "CLOUDS"],
+          "description": "Currently active pastel garden environment."
+        },
+        "unlockedAccessories": {
+          "type": "array",
+          "description": "Unlocked accessory IDs."
+        },
+        "unlockedOutfits": {
+          "type": "array",
+          "description": "Unlocked outfit IDs."
+        },
+        "unlockedEnvironments": {
+          "type": "array",
+          "description": "Unlocked environment IDs."
+        },
+        "unlockedAchievements": {
+          "type": "array",
+          "description": "Unlocked achievement IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (client submits FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (client submits FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "puppyName",
+        "focusMinutes",
+        "shortBreakMinutes",
+        "longBreakMinutes",
+        "sessionsUntilLongBreak",
+        "dailyGoalMinutes",
+        "soundEnabled",
+        "selectedSound",
+        "notificationsEnabled",
+        "themeMode",
+        "backgroundTheme",
+        "points",
+        "totalFocusMinutes",
+        "totalCompletedSessions",
+        "currentStreakDays",
+        "bestStreakDays",
+        "lastFocusDate",
+        "equippedAccessory",
+        "equippedOutfit",
+        "equippedEnvironment",
+        "unlockedAccessories",
+        "unlockedOutfits",
+        "unlockedEnvironments",
+        "unlockedAchievements",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "User productivity task with priority and Pomodoro tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional task notes."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Task priority level."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["STUDY", "WORK", "READING", "CREATIVE", "WELLNESS"],
+          "description": "Task category."
+        },
+        "estimatedPomodoros": {
+          "type": "integer",
+          "description": "Planned Pomodoro sessions."
+        },
+        "completedPomodoros": {
+          "type": "integer",
+          "description": "Completed Pomodoro sessions for this task."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task is marked done."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "notes",
+        "priority",
+        "category",
+        "estimatedPomodoros",
+        "completedPomodoros",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed Pomodoro focus or break session record for productivity charts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "sessionType": {
+          "type": "string",
+          "enum": ["FOCUS", "SHORT_BREAK", "LONG_BREAK"],
+          "description": "Type of completed session."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Duration of the session in minutes."
+        },
+        "pointsEarned": {
+          "type": "integer",
+          "description": "Points rewarded for completing this session."
+        },
+        "taskId": {
+          "type": "string",
+          "description": "Associated task ID or empty string."
+        },
+        "taskTitle": {
+          "type": "string",
+          "description": "Associated task title snapshot or empty string."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local date string YYYY-MM-DD."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server completion timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "sessionType",
+        "durationMinutes",
+        "pointsEarned",
+        "taskId",
+        "taskTitle",
+        "dateKey",
+        "completedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Per-user settings, puppy customization, and growth metrics."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/TaskItem"
+      },
+      "description": "User's Pomodoro tasks."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/FocusSession"
+      },
+      "description": "User's completed Pomodoro session history."
+    }
+  }
+}
